@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SABARINATHAN K | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d1117;
+            color: #e6edf3;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00e0ff;
+            text-shadow: 0 0 10px #00e0ff;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00e0ff; }
+            to { text-shadow: 0 0 25px #00e0ff, 0 0 50px #00e0ff; }
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background: #00e0ff;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Section base */
+        section {
+            padding: 80px 60px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        .about-line {
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .about-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card styles for education, experience, projects */
+        .project-grid, .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card, .experience-card, .education-card {
+            background: #0d1117;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,224,255,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #00e0ff;
+            text-align: left;
+        }
+
+        .project-card:hover, .experience-card:hover, .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,224,255,0.4);
+        }
+
+        .project-card h3, .experience-card h3, .education-card h3 {
+            color: #00e0ff;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-list li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+            font-size: 0.95rem;
+            color: #c9d1d9;
+        }
+
+        .card-list li::before {
+            content: '•';
+            color: #00e0ff;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .skill-item {
+            background: #0d1117;
+            padding: 20px 10px;
+            border-radius: 10px;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0,224,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .skill-item img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 5px #00e0ff);
+        }
+
+        .skill-item:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 0 30px #00e0ff90;
+        }
+
+        /* Contact */
+        .contact-info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: #0d1117;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,224,255,0.1);
+            transition: box-shadow 0.4s ease-in-out, transform 0.2s;
+            min-width: 250px;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            animation: contactPulse 1.5s infinite;
+        }
+
+        @keyframes contactPulse {
+            0% { box-shadow: 0 0 15px rgba(0,224,255,0.1); }
+            50% { box-shadow: 0 0 25px rgba(0,224,255,0.6); }
+            100% { box-shadow: 0 0 15px rgba(0,224,255,0.1); }
+        }
+
+        /* Background canvas */
+        #bg-canvas {
+            position: fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            z-index:-1;
+            background:#0d1117;
+        }
+    </style>
+</head>
+
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<header>
+    <div class="logo">SABARINATHAN K</div>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home">
+    <h1>Hello, I'm <span style="color:#00e0ff;">SABARINATHAN K</span></h1>
+    <p id="typing">Full-Stack Developer | Web & Mobile Enthusiast</p>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+        <p class="about-line">Hi, I'm <span style="color:#00e0ff;">Sabarinathan K</span>, an SQL Developer and Front-End Developer passionate about creating efficient databases and interactive web applications.</p>
+        <p class="about-line">I specialize in designing and managing relational databases using MySQL, and building responsive user interfaces using HTML, CSS, and JavaScript.</p>
+        <p class="about-line">I enjoy optimizing database queries, enhancing frontend interactivity, and learning new technologies to deliver scalable, user-friendly digital solutions.</p>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="education">
+    <h2>Education</h2>
+    <div class="project-grid">
+        <div class="education-card">
+            <h3>Government High School (2019-2020)</h3>
+            <p>SSLC - 70.6%</p>
+        </div>
+        <div class="education-card">
+            <h3>Cambridge Matric Higher Secondary (2021-2022)</h3>
+            <p>HSC - 78.83%</p>
+        </div>
+        <div class="education-card">
+            <h3>Nandha Engineering College (2022-2026)</h3>
+            <p>B.E. Computer Science and Engineering, CGPA: 8.6</p>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"><span>Java</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"><span>C</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"><span>HTML</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"><span>CSS</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"><span>JavaScript</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"><span>MySQL</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"><span>MongoDB</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"><span>Git</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"><span>GitHub</span></div>
+        <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"><span>VS Code</span></div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="experience">
+    <h2>Work Experience</h2>
+    <div class="experience-grid">
+        <div class="experience-card">
+            <h3>Web Development Intern</h3>
+            <p>DoubleDevs (Tech Startup) | Jan 2025 - Feb 2025</p>
+            <ul class="card-list">
+                <li>Developed full-stack web applications using HTML, CSS, JavaScript, SQL.</li>
+                <li>Built secure authentication systems and optimized database operations.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <h3>E-Commerce Website</h3>
+            <ul class="card-list">
+                <li>Role: Database Management using MySQL</li>
+                <li>Designed and managed tables for products, users, orders, and transactions.</li>
+                <li>Performed CRUD operations and optimized queries for faster retrieval.</li>
+            </ul>
+        </div>
+        <div class="project-card">
+            <h3>E-Learning Platform</h3>
+            <ul class="card-list">
+                <li>Role: Front-End Developer</li>
+                <li>Designed responsive UI using HTML, CSS, and JavaScript.</li>
+                <li>Enhanced interactivity with dynamic JavaScript content and events.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications Section -->
+<section id="certifications" class="experience">
+    <h2>Certifications & Achievements</h2>
+    <div class="experience-grid">
+        <div class="experience-card">
+            <h3>Cyber Security and Privacy</h3>
+            <p>Completed via NPTEL</p>
+        </div>
+        <div class="experience-card">
+            <h3>ReactJS Certification</h3>
+            <p>Completed via GreatLearning Platform</p>
+        </div>
+        <div class="experience-card">
+            <h3>Smart India Hackathon</h3>
+            <p>Participant</p>
+        </div>
+        <div class="experience-card">
+            <h3>MSME Project Competition</h3>
+            <p>Participant</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <div class="contact-info-grid">
+        <div class="contact-item">
+            <h4>Email</h4>
+            <a href="mailto:iamsabari1010@gmail.com">iamsabari1010@gmail.com</a>
+        </div>
+        <div class="contact-item">
+            <h4>Phone</h4>
+            <a href="tel:+917395848298">+91 7395848298</a>
+        </div>
+        <div class="contact-item">
+            <h4>Connect</h4>
+            <a href="https://www.linkedin.com/in/sabarinathan-k-4826482a1/" target="_blank">LinkedIn</a> |
+            <a href="https://github.com/22cs080" target="_blank">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Scroll reveal for sections
+    const sections = document.querySelectorAll("section");
+    const revealOnScroll = () => {
+        sections.forEach(sec => {
+            const top = sec.getBoundingClientRect().top;
+            if (top < window.innerHeight - 100) sec.classList.add("visible");
+        });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // About section lines stagger reveal
+    const aboutLines = document.querySelectorAll(".about-line");
+    function revealAboutLines() {
+        aboutLines.forEach((line, i) => {
+            const top = line.getBoundingClientRect().top;
+            if(top < window.innerHeight - 100 && !line.classList.contains("visible")){
+                setTimeout(() => { line.classList.add("visible"); }, i * 300);
+            }
+        });
+    }
+    window.addEventListener("scroll", revealAboutLines);
+    revealAboutLines();
+
+    // Background canvas animation
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let points = [];
+    const numPoints = 80;
+    for(let i=0;i<numPoints;i++){
+        points.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, vx:(Math.random()-0.5)/2, vy:(Math.random()-0.5)/2});
+    }
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(let i=0;i<numPoints;i++){
+            let p = points[i];
+            p.x += p.vx; p.y += p.vy;
+            if(p.x<0 || p.x>canvas.width) p.vx*=-1;
+            if(p.y<0 || p.y>canvas.height) p.vy*=-1;
+            ctx.fillStyle="#00e0ff";
+            ctx.beginPath();
+            ctx.arc(p.x,p.y,2,0,Math.PI*2);
+            ctx.fill();
+            for(let j=i+1;j<numPoints;j++){
+                let p2 = points[j];
+                let dx=p.x-p2.x; let dy=p.y-p2.y;
+                let dist=Math.sqrt(dx*dx+dy*dy);
+                if(dist<100){
+                    ctx.strokeStyle="rgba(0,224,255,"+(1-dist/100)+")";
+                    ctx.lineWidth=1;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x,p.y);
+                    ctx.lineTo(p2.x,p2.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', ()=>{ canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+</script>
+
+</body>
+</html>
